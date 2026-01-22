@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>여행용 일본어 마스터 🗾</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 2px solid #ddd;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            white-space: nowrap;
+            transition: all 0.3s;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            background: #e0e0e0;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .flashcard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .flashcard:hover {
+            transform: scale(1.02);
+        }
+
+        .flashcard.flipped {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .flashcard-content {
+            text-align: center;
+            width: 100%;
+        }
+
+        .japanese-text {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .romaji-text {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .korean-text {
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+
+        .flashcard-hint {
+            margin-top: 20px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .speak-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .speak-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .speak-btn:active {
+            transform: scale(0.95);
+        }
+
+        .speak-btn.speaking {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5576c;
+        }
+
+        .btn-secondary:hover {
+            background: #e04858;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #2ecc71;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+        }
+
+        .quiz-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-question {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .quiz-speak-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .quiz-speak-btn:hover {
+            background: #5568d3;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            font-size: 1.1em;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            border-color: #2ecc71;
+            background: #d4efdf;
+        }
+
+        .quiz-option.wrong {
+            border-color: #e74c3c;
+            background: #fadbd8;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .phrase-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .phrase-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phrase-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .phrase-content {
+            flex: 1;
+        }
+
+        .phrase-japanese {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .phrase-romaji {
+            color: #764ba2;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .phrase-korean {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .phrase-speak-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .phrase-speak-btn:hover {
+            background: #5568d3;
+            transform: scale(1.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .auto-play-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #667eea;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(26px);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .japanese-text {
+                font-size: 2em;
+            }
+
+            .flashcard {
+                padding: 30px;
+                min-height: 250px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗾 여행용 일본어 마스터</h1>
+            <p>일본 여행이 즐거워지는 필수 회화</p>
+        </div>
+
+        <div class="tabs" id="categoryTabs"></div>
+
+        <div class="content">
+            <div class="stats" id="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalLearned">0</div>
+                    <div class="stat-label">학습한 문장</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quizScore">0</div>
+                    <div class="stat-label">퀴즈 점수</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bookmarkCount">0</div>
+                    <div class="stat-label">북마크</div>
+                </div>
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="setMode('flashcard')">📇 플래시카드</button>
+                <button class="mode-btn" onclick="setMode('quiz')">🎯 퀴즈</button>
+                <button class="mode-btn" onclick="setMode('list')">📋 전체보기</button>
+            </div>
+
+            <div id="learningArea"></div>
+        </div>
+    </div>
+
+    <script>
+        const phrases = {
+            "기본 인사": [
+                {jp: "こんにちは", romaji: "konnichiwa", kr: "안녕하세요 (낮 인사)"},
+                {jp: "こんばんは", romaji: "konbanwa", kr: "안녕하세요 (저녁)"},
+                {jp: "おはようございます", romaji: "ohayou gozaimasu", kr: "안녕하세요 (아침)"},
+                {jp: "ありがとうございます", romaji: "arigatou gozaimasu", kr: "감사합니다"},
+                {jp: "すみません", romaji: "sumimasen", kr: "실례합니다 / 저기요"},
+                {jp: "ごめんなさい", romaji: "gomen nasai", kr: "미안합니다"},
+                {jp: "お願いします", romaji: "onegai shimasu", kr: "부탁합니다"},
+                {jp: "はい", romaji: "hai", kr: "네"},
+                {jp: "いいえ", romaji: "iie", kr: "아니요"},
+                {jp: "大丈夫です", romaji: "daijoubu desu", kr: "괜찮습니다"}
+            ],
+            "길 찾기": [
+                {jp: "〜はどこですか", romaji: "~ wa doko desu ka", kr: "~는 어디인가요?"},
+                {jp: "ここはどこですか", romaji: "koko wa doko desu ka", kr: "여기는 어디죠?"},
+                {jp: "〜へ行きたいです", romaji: "~ e ikitai desu", kr: "~에 가고 싶어요"},
+                {jp: "駅はどこですか", romaji: "eki wa doko desu ka", kr: "역은 어디예요?"},
+                {jp: "近いですか", romaji: "chikai desu ka", kr: "가까워요?"},
+                {jp: "どのくらいかかりますか", romaji: "dono kurai kakarimasu ka", kr: "얼마나 걸리나요?"},
+                {jp: "右です", romaji: "migi desu", kr: "오른쪽입니다"},
+                {jp: "左です", romaji: "hidari desu", kr: "왼쪽입니다"},
+                {jp: "まっすぐです", romaji: "massugu desu", kr: "직진입니다"}
+            ],
+            "전철·교통": [
+                {jp: "〜行きはどれですか", romaji: "~ yuki wa dore desu ka", kr: "~행은 어느 건가요?"},
+                {jp: "この電車は〜に行きますか", romaji: "kono densha wa ~ ni ikimasu ka", kr: "이 전철은 ~에 가나요?"},
+                {jp: "次は〜ですか", romaji: "tsugi wa ~ desu ka", kr: "다음이 ~인가요?"},
+                {jp: "乗り換えはどこですか", romaji: "norikae wa doko desu ka", kr: "환승은 어디서 하나요?"},
+                {jp: "切符を買いたいです", romaji: "kippu o kaitai desu", kr: "표를 사고 싶어요"},
+                {jp: "ICカードは使えますか", romaji: "ai-shii kaado wa tsukaemasu ka", kr: "IC카드 되나요?"}
+            ],
+            "식당": [
+                {jp: "予約しています", romaji: "yoyaku shiteimasu", kr: "예약했어요"},
+                {jp: "二人です", romaji: "futari desu", kr: "2명이에요"},
+                {jp: "注文いいですか", romaji: "chuumon ii desu ka", kr: "주문해도 될까요?"},
+                {jp: "これをください", romaji: "kore o kudasai", kr: "이거 주세요"},
+                {jp: "おすすめは何ですか", romaji: "osusume wa nan desu ka", kr: "추천은 뭐예요?"},
+                {jp: "メニューをください", romaji: "menyuu o kudasai", kr: "메뉴판 주세요"},
+                {jp: "水をください", romaji: "mizu o kudasai", kr: "물 주세요"},
+                {jp: "お会計お願いします", romaji: "okaikei onegai shimasu", kr: "계산 부탁합니다"},
+                {jp: "持ち帰りできますか", romaji: "mochikaeri dekimasu ka", kr: "포장 되나요?"},
+                {jp: "アレルギーがあります", romaji: "arerugii ga arimasu", kr: "알레르기가 있어요"}
+            ],
+            "쇼핑": [
+                {jp: "これ、いくらですか", romaji: "kore, ikura desu ka", kr: "이거 얼마예요?"},
+                {jp: "これください", romaji: "kore kudasai", kr: "이거 주세요"},
+                {jp: "袋はいりません", romaji: "fukuro wa irimasen", kr: "봉투 필요 없어요"},
+                {jp: "レシートください", romaji: "reshiito kudasai", kr: "영수증 주세요"},
+                {jp: "クレジットカード使えますか", romaji: "kurejitto kaado tsukaemasu ka", kr: "카드 되나요?"},
+                {jp: "免税できますか", romaji: "menzei dekimasu ka", kr: "면세 되나요?"},
+                {jp: "試着してもいいですか", romaji: "shichaku shite mo ii desu ka", kr: "입어봐도 될까요?"}
+            ],
+            "호텔": [
+                {jp: "チェックインお願いします", romaji: "chekku-in onegai shimasu", kr: "체크인 부탁합니다"},
+                {jp: "予約しています", romaji: "yoyaku shiteimasu", kr: "예약했어요"},
+                {jp: "Wi-Fiはありますか", romaji: "wai-fai wa arimasu ka", kr: "와이파이 있나요?"},
+                {jp: "朝食は何時からですか", romaji: "choushoku wa nanji kara desu ka", kr: "조식은 몇 시부터예요?"},
+                {jp: "チェックアウトお願いします", romaji: "chekku-auto onegai shimasu", kr: "체크아웃 부탁합니다"},
+                {jp: "荷物を預けられますか", romaji: "nimotsu o azukeraremasu ka", kr: "짐 맡길 수 있나요?"}
+            ],
+            "긴급상황": [
+                {jp: "助けてください", romaji: "tasukete kudasai", kr: "도와주세요"},
+                {jp: "警察を呼んでください", romaji: "keisatsu o yonde kudasai", kr: "경찰 불러주세요"},
+                {jp: "救急車を呼んでください", romaji: "kyuukyuusha o yonde kudasai", kr: "구급차 불러주세요"},
+                {jp: "気分が悪いです", romaji: "kibun ga warui desu", kr: "몸이 안 좋아요"},
+                {jp: "病院はどこですか", romaji: "byouin wa doko desu ka", kr: "병원 어디예요?"},
+                {jp: "なくしました", romaji: "nakushimashita", kr: "잃어버렸어요"},
+                {jp: "道に迷いました", romaji: "michi ni mayoimashita", kr: "길을 잃었어요"}
+            ]
+        };
+
+        let currentCategory = "기본 인사";
+        let currentMode = "flashcard";
+        let currentIndex = 0;
+        let isFlipped = false;
+        let learnedPhrases = new Set();
+        let bookmarks = new Set();
+        let quizScore = 0;
+        let quizTotal = 0;
+        let autoPlay = false;
+        let isSpeaking = false;
+
+        // Web Speech API 초기화
+        const synth = window.speechSynthesis;
+
+        function speak(text) {
+            if (isSpeaking) {
+                synth.cancel();
+                isSpeaking = false;
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ja-JP';
+            utterance.rate = 0.8; // 조금 천천히
+            utterance.pitch = 1;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                const btns = document.querySelectorAll('.speak-btn, .phrase-speak-btn, .quiz-speak-btn');
+                btns.forEach(btn => btn.classList.add('speaking'));
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                const btns = document.querySelectorAll('.speak-btn, .phrase-speak-btn, .quiz-speak-btn');
+                btns.forEach(btn => btn.classList.remove('speaking'));
+            };
+
+            synth.speak(utterance);
+        }
+
+        function init() {
+            renderTabs();
+            setMode('flashcard');
+            loadProgress();
+        }
+
+        function renderTabs() {
+            const tabsContainer = document.getElementById('categoryTabs');
+            tabsContainer.innerHTML = Object.keys(phrases).map(category => 
+                `<button class="tab ${category === currentCategory ? 'active' : ''}" 
+                        onclick="selectCategory('${category}')">${category}</button>`
+            ).join('');
+        }
+
+        function selectCategory(category) {
+            currentCategory = category;
+            currentIndex = 0;
+            isFlipped = false;
+            renderTabs();
+            renderContent();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderContent();
+        }
+
+        function renderContent() {
+            const area = document.getElementById('learningArea');
+
+            if (currentMode === 'flashcard') {
+                renderFlashcard(area);
+            } else if (currentMode === 'quiz') {
+                renderQuiz(area);
+            } else if (currentMode === 'list') {
+                renderList(area);
+            }
+        }
+
+        function renderFlashcard(area) {
+            const currentPhrases = phrases[currentCategory];
+            const phrase = currentPhrases[currentIndex];
+
+            area.innerHTML = `
+                <div class="auto-play-toggle">
+                    <span>자동 발음</span>
+                    <div class="toggle-switch ${autoPlay ? 'active' : ''}" onclick="toggleAutoPlay()">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <div class="progress-text">${currentIndex + 1} / ${currentPhrases.length}</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${((currentIndex + 1) / currentPhrases.length) * 100}%"></div>
+                </div>
+
+                <div class="flashcard ${isFlipped ? 'flipped' : ''}" onclick="flipCard()">
+                    <div class="flashcard-content">
+                        ${isFlipped ? `
+                            <div class="korean-text">${phrase.kr}</div>
+                        ` : `
+                            <div class="japanese-text">${phrase.jp}</div>
+                            <div class="romaji-text">${phrase.romaji}</div>
+                        `}
+                        <button class="speak-btn" onclick="event.stopPropagation(); speak('${phrase.jp}')">
+                            🔊 발음 듣기
+                        </button>
+                        <div class="flashcard-hint">💡 카드를 클릭해서 뒤집어보세요</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="prevCard()" ${currentIndex === 0 ? 'disabled' : ''}>◀ 이전</button>
+                    <button class="btn btn-primary" onclick="markLearned()">✓ 학습완료</button>
+                    <button class="btn btn-secondary" onclick="toggleBookmark()">
+                        ${bookmarks.has(getCategoryPhraseKey()) ? '★' : '☆'} 북마크
+                    </button>
+                    <button class="btn btn-primary" onclick="nextCard()">다음 ▶</button>
+                </div>
+            `;
+
+            // 자동 재생이 켜져있으면 자동으로 발음
+            if (autoPlay && !isFlipped) {
+                setTimeout(() => speak(phrase.jp), 500);
+            }
+        }
+
+        function renderQuiz(area) {
+            const allPhrases = [];
+            Object.entries(phrases).forEach(([cat, phrs]) => {
+                phrs.forEach(p => allPhrases.push({...p, category: cat}));
+            });
+
+            const randomPhrase = allPhrases[Math.floor(Math.random() * allPhrases.length)];
+            const options = [randomPhrase];
+
+            // 오답 3개 추가
+            while (options.length < 4) {
+                const randomOption = allPhrases[Math.floor(Math.random() * allPhrases.length)];
+                if (!options.find(o => o.jp === randomOption.jp)) {
+                    options.push(randomOption);
+                }
+            }
+
+            // 섞기
+            options.sort(() => Math.random() - 0.5);
+
+            area.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        이 일본어의 뜻은?<br>
+                        <strong style="color: #667eea; font-size: 1.3em;">${randomPhrase.jp}</strong><br>
+                        <span style="font-size: 0.8em; color: #764ba2;">${randomPhrase.romaji}</span><br>
+                        <button class="quiz-speak-btn" onclick="speak('${randomPhrase.jp}')">
+                            🔊 발음 듣기
+                        </button>
+                    </div>
+                    <div class="quiz-options">
+                        ${options.map((opt, idx) => `
+                            <div class="quiz-option" onclick="checkAnswer('${opt.jp}', '${randomPhrase.jp}', this)">
+                                ${opt.kr}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-primary" onclick="renderQuiz(document.getElementById('learningArea'))">다음 문제</button>
+                    </div>
+                </div>
+            `;
+
+            // 퀴즈 시작시 자동 발음
+            setTimeout(() => speak(randomPhrase.jp), 300);
+        }
+
+        function renderList(area) {
+            const currentPhrases = phrases[currentCategory];
+
+            area.innerHTML = `
+                <div class="phrase-list">
+                    ${currentPhrases.map((phrase, idx) => `
+                        <div class="phrase-item">
+                            <div class="phrase-content">
+                                <div class="phrase-japanese">${phrase.jp}</div>
+                                <div class="phrase-romaji">${phrase.romaji}</div>
+                                <div class="phrase-korean">${phrase.kr}</div>
+                            </div>
+                            <button class="phrase-speak-btn" onclick="speak('${phrase.jp}')">🔊</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            renderContent();
+        }
+
+        function nextCard() {
+            const currentPhrases = phrases[currentCategory];
+            if (currentIndex < currentPhrases.length - 1) {
+                currentIndex++;
+                isFlipped = false;
+                renderContent();
+            }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                isFlipped = false;
+                renderContent();
+            }
+        }
+
+        function markLearned() {
+            learnedPhrases.add(getCategoryPhraseKey());
+            updateStats();
+            saveProgress();
+            nextCard();
+        }
+
+        function toggleBookmark() {
+            const key = getCategoryPhraseKey();
+            if (bookmarks.has(key)) {
+                bookmarks.delete(key);
+            } else {
+                bookmarks.add(key);
+            }
+            updateStats();
+            saveProgress();
+            renderContent();
+        }
+
+        function toggleAutoPlay() {
+            autoPlay = !autoPlay;
+            saveProgress();
+            renderContent();
+        }
+
+        function getCategoryPhraseKey() {
+            return `${currentCategory}_${currentIndex}`;
+        }
+
+        function checkAnswer(selected, correct, element) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            if (selected === correct) {
+                element.classList.add('correct');
+                quizScore++;
+            } else {
+                element.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt.textContent.trim() === correct) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            quizTotal++;
+            updateStats();
+            saveProgress();
+        }
+
+        function updateStats() {
+            document.getElementById('totalLearned').textContent = learnedPhrases.size;
+            document.getElementById('quizScore').textContent = quizTotal > 0 ? 
+                Math.round((quizScore / quizTotal) * 100) + '%' : '0%';
+            document.getElementById('bookmarkCount').textContent = bookmarks.size;
+        }
+
+        function saveProgress() {
+            localStorage.setItem('jpLearned', JSON.stringify([...learnedPhrases]));
+            localStorage.setItem('jpBookmarks', JSON.stringify([...bookmarks]));
+            localStorage.setItem('jpQuizScore', quizScore);
+            localStorage.setItem('jpQuizTotal', quizTotal);
+            localStorage.setItem('jpAutoPlay', autoPlay);
+        }
+
+        function loadProgress() {
+            const learned = localStorage.getItem('jpLearned');
+            const bm = localStorage.getItem('jpBookmarks');
+            const qs = localStorage.getItem('jpQuizScore');
+            const qt = localStorage.getItem('jpQuizTotal');
+            const ap = localStorage.getItem('jpAutoPlay');
+
+            if (learned) learnedPhrases = new Set(JSON.parse(learned));
+            if (bm) bookmarks = new Set(JSON.parse(bm));
+            if (qs) quizScore = parseInt(qs);
+            if (qt) quizTotal = parseInt(qt);
+            if (ap) autoPlay = ap === 'true';
+
+            updateStats();
+        }
+
+        init();
+    </script>
+</body>
+</html>
